@@ -1,0 +1,25 @@
+<html>
+  <head>
+    <title>Wikipedia Proxy</title>
+  </head>
+  <body>
+    <h1>Wikipedia Proxy</h1>
+    <div>
+      Session Code: <span id="session-code"></span>
+    </div>
+    <script>
+      async function createSession() {
+        try {
+          const response = await fetch('/api/session/create', { method: 'POST' });
+          const data = await response.json();
+          if (data.success) {
+            document.getElementById('session-code').textContent = data.code;
+          }
+        } catch (error) {
+          console.error('Error creating session:', error);
+        }
+      }
+      createSession();
+    </script>
+  </body>
+</html>
