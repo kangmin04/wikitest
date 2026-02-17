@@ -1,6 +1,29 @@
-`
-<script>
- const sessionCode = 'SESSION_CODE_PLACEHOLDER';
+const sessionCode = 'SESSION_CODE_PLACEHOLDER'
+
+function pollForUpdates() {
+  fetch(`/api/session/${sessionCode}`)
+      .then(response => {
+          if (!response.ok) {
+              throw new Error('Network response was not ok');
+          }
+          return response.json();
+      })
+      .then(data => {
+          if (data.success) {
+              console.log('검색어 :', data.session[search_term]);
+       
+          }
+      })
+      .catch(error => console.error('폴링 에러:', error))
+      .finally(() => {
+          // 성공하든 실패하든 3초 후에 다시 폴링을 시도합니다.
+          setTimeout(pollForUpdates, 5000);
+          
+      });
+}
+
+
+pollForUpdates();
 
 // 검색 폼 감지
 const searchForm = document.getElementById('searchInput');
@@ -48,5 +71,3 @@ alert('검색어:' , input)
 //     });
 //   }
 // });
-</script>
-`
