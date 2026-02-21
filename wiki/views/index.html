@@ -7,13 +7,22 @@
     <div>
       Session Code: <span id="session-code"></span>
     </div>
+    <div>
+      Wikipedia: <a id="wikipedia-url"></a>
+    </div>
     <script>
+      const serverUrl = 'https://3000-firebase-wikitest-1770039488654.cluster-owzhzna3l5cj6tredjpnwucna4.cloudworkstations.dev'
+
       async function createSession() {
         try {
           const response = await fetch('/api/session/create', { method: 'POST' });
           const data = await response.json();
           if (data.success) {
             document.getElementById('session-code').textContent = data.code;
+            /* add faked wiki URL*/
+            const wikipediaLink = document.getElementById('wikipedia-url');
+            wikipediaLink.href = `${serverUrl}/proxy/${data.code}`;
+            wikipediaLink.textContent = 'wikipedia';
           }
         } catch (error) {
           console.error('Error creating session:', error);

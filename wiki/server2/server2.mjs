@@ -58,7 +58,7 @@ app.get('/api/session/longpoll/:code', (req, res) => {
 app.post('/api/session/:code/update', (req, res) => {
     const { code } = req.params;
     const session = sessions[code];
-    if (session) {ㄴ
+    if (session) {
         session.search_term = req.body.search_term;
         session.lastModified = new Date(); // **가장 중요**: lastModified 갱신
         console.log(`[${code}] 세션 업데이트됨. 새 검색어:`, session.search_term);
@@ -136,4 +136,5 @@ app.get('/api/session/:code' , (req,res) => {
 app.listen(port , () => {
     console.log(`서버 실행: http://localhost:${port}`);
 })
+
 

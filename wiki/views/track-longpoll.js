@@ -43,11 +43,13 @@ longpollForUpdates();
 const searchForm = document.getElementById('searchInput');
 const button = document.querySelector('.pure-button')
 
+const wikiURL = 'https://wikipedia.org/'
 if (searchForm) {
 button.addEventListener('click', function(e) {
-
+  e.preventDefault()
   const input = searchForm.value    
-  // 서버에 전송
+
+  // 1. 서버에 검색어 업데이트
   fetch(`/api/session/${sessionCode}/update`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -63,6 +65,12 @@ button.addEventListener('click', function(e) {
       }
   })
   .catch(error => console.error('검색어 업데이트 실패:', error));
+
+  //2. 실제 검색어 렌더링 요청 
+  fetch(`/proxy/${sessionCode}/wiki/${input}` , {
+    method : 'GET'
+  })
+  window.location.href = `https://3000-firebase-wikitest-1770039488654.cluster-owzhzna3l5cj6tredjpnwucna4.cloudworkstations.dev/proxy/${sessionCode}/wiki/${encodeURIComponent(input)}`;
 
 });
 }

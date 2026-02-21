@@ -36,7 +36,7 @@ export const proxyWiki =  async (req,res) => {
         $('a').each((_i , elem) => {
         const href = $(elem).attr('href'); 
         if(href){   
-                $(elem).attr('href' , `/proxy/${code}&page=${href}`)
+                $(elem).attr('href' , `/proxy/${code}/wiki/${href}}`)
                 // console.log($(test).attr().href)
             }
         })
@@ -50,22 +50,6 @@ export const proxyWiki =  async (req,res) => {
                 $(elem).attr('src' , absoluteSrc)
                 // console.log(absoluteSrc)  /* https://www.wikipedia.org/portal/wikipedia.org/assets/img/Wikipedia-logo-v2.png */
             }
-
-            // const srcset = $(elem).attr('srcset')
-            // if (srcset) {
-            //     const newSrcset = srcset
-            //         .split(',') // 쉼표로 구분된 목록을 분리 (예: "img-1x.png 1x, img-2x.png 2x")
-            //         .map(part => {
-            //             const [url, descriptor] = part.trim().split(/\s+/);
-            //             if (url) {
-            //                 const absoluteUrl = new URL(url, baseurl).href;
-            //                 return `${absoluteUrl} ${descriptor || ''}`; // 절대 URL과 설명자(e.g., '2x')를 다시 조합
-            //             }
-            //             return part;
-            //         })
-            //         .join(', '); // 다시 쉼표로 합칩니다.
-            //         $(elem).attr('srcset', newSrcset);
-            // }
 
         })
 
@@ -117,3 +101,27 @@ export const proxyWiki =  async (req,res) => {
         res.status(500).send('ERROR'); 
     }
 } //try
+
+
+export const proxySearch = async (req,res) => {
+    const {code , title} = req.params;
+    //실제 axios를 통한 위키피디아 페이지 크롤링
+    try{
+        const response = await axios.get(`https://www.wikipedia.org/wiki/${title}` , {
+            headers: {
+                'User-Agent' : 'Mozilla/5.0'
+            } ,  
+        })
+        const html = response.data ;
+        const $ = load(html); 
+        res.send($.html())
+    }catch(err){
+        // const timeout = setTimeout(() => {
+        //     proxySearch(req,res)
+        // }, 2000)
+        console.log(err); 
+    }
+
+
+    
+}

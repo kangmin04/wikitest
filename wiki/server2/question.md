@@ -69,8 +69,11 @@ HTTP 요청/응답 헤더가 필요 없어 데이터 전송량이 훨씬 작고 
 
 express도 http 프로토콜 위에서 작동
 
+3. search 시 fake wiki내에서 이뤄지도록... 
+검색어 입력한걸 -> search_term 
+https://en.wikipedia.org/wiki/SEARCHTERM
 
-
+검색 일어나면 -> axios.get(url)로 res.data html로 저장하고 -> 그냥 html 렌더링..하면 될듯? 
 
 
 
