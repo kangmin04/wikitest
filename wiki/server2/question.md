@@ -75,9 +75,9 @@ https://en.wikipedia.org/wiki/SEARCHTERM
 
 검색 일어나면 -> axios.get(url)로 res.data html로 저장하고 -> 그냥 html 렌더링..하면 될듯? 
 
-
-
-
+3-1. faked page에서 실제 wiki로 redirect방지하고자 submit 이벤트 시 e.preventDefault()로 막아줌 
+3-2. fetch(/proxy/:code/wiki/search_term)으로 get 요청
+3-3. 이후 해당 라우터에서 controller로 작업 -> 실제 위키로 axios.get 하고 cheerio로 html / css 설정해준후 res.send()로 보내줌
 
 
 
