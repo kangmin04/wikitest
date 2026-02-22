@@ -81,6 +81,29 @@ https://en.wikipedia.org/wiki/SEARCHTERM
 
 
 
+
+
+
+4. 프록시 
+forward proxy(open proxy) 
+- 사용자(클라이언트)를 위한 프록시입니다.
+- 사용자의 IP 주소를 숨겨 익명성을 제공하거나, 특정 웹사이트 접근을 차단하는 필터링 역할을 합니다. (예: 회사나 학교에서 
+  내부 직원이 특정 사이트에 접속하지 못하게 막는 경우)
+- 우리가 구현한 fakedwiki도 open proxy다. 
+- vpn과 유사한 효과를 위해 사용함. (익명성제공 / 검열차단 )
+
+- 오픈 프록시 종류 : 
+Transparent Proxy (투명 프록시): 자신을 프록시 서버라고 밝힐 뿐만 아니라, X-Forwarded-For 같은 HTTP 헤더를 통해 사용자의 원래 IP 주소까지 서버에 전달합니다. 주로 성능 향상을 위한 캐싱(Caching) 목적으로 사용되며, 익명성은 제공하지 않습니다. (x , via둘다 제공)
+Anonymous Proxy (익명 프록시): 자신의 정체를 '프록시 서버'라고 밝히지만, 사용자의 원래 IP 주소는 숨깁니다. (via만 제공)
+High-Anonymity (Elite) Proxy (고도 익명 프록시): 자신의 정체가 프록시 서버라는 사실 자체를 숨기려 시도하며, 사용자의 IP 주소도 전혀 노출하지 않습니다. 마치 일반 사용자가 직접 접속하는 것처럼 보입니다. (x , via 둘다 제공안함)
+
+각 프록시는 다음이 차이임. 
+X-Forwarded-For: 클라이언트의 원본 IP 주소를 담는 표준 헤더입니다.
+Via: 요청이 프록시 서버를 거쳤음을 알리는 헤더입니다.
+
+우리가 구현한 axios도 x , via 안보내고 axios는 그냥 http 클라이언트로 위키피디아 요청만 하기에 elite proxy임. 
+물론 transparent로 해도 구현은 됨. 
+
 프로토콜의 전환 (The Upgrade)
 
 질문: WebSocket은 처음에 HTTP로 시작했다가 어떻게 TCP 소켓으로 변하는가?

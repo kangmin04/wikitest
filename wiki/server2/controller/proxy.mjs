@@ -23,10 +23,15 @@ export const proxyWiki =  async (req,res) => {
         const code = req.params.code ;
         const response = await axios.get(baseurl , {
             headers: {
-                'User-Agent' : 'Mozilla/5.0'
-            } ,  
+                'User-Agent' : 'Mozilla/5.0' , 
+            /* transparent proxy로 해도 wikipedia에서 별도의 restrict 없어서 잘 작동함. 
+                'Via': '1.1 my-proxy', // 내가 프록시임을 알림
+                'X-Forwarded-For': req.socket.remoteAddress // 원본 클라이언트 IP를 전달
+            */
+            }
+        }
+    )
             //responseType: 'blob' 
-        }) 
         // const imageUrl = URL.createObjectURL(response.data);
         // // Use the imageUrl for your <img> src attribute
         // // document.getElementById('myImage').src = imageUrl;
@@ -38,32 +43,21 @@ export const proxyWiki =  async (req,res) => {
         const href = $(elem).attr('href'); 
         if(href){   
                 $(elem).attr('href' , `/proxy/${code}/wiki/${href}}`)
-                // console.log($(test).attr().href)
             }
         })
-        
-
+    
         /* 1. MAKE IMAGE URL INTO ABSOLUTE PATH */
         $('img').each((_i , elem) => {
             const src = $(elem).attr('src'); 
             if(src){
                 const absoluteSrc = new URL(src,baseurl).href;
                 $(elem).attr('src' , absoluteSrc)
-                // console.log(absoluteSrc)  /* https://www.wikipedia.org/portal/wikipedia.org/assets/img/Wikipedia-logo-v2.png */
+                //console.log(absoluteSrc)  /* https://www.wikipedia.org/portal/wikipedia.org/assets/img/Wikipedia-logo-v2.png */
             }
 
         })
-
-
-        $('link[rel="stylesheet"]').each((_i, elem) => {
-            const href = $(elem).attr('href');
-            if (href) {
-                const absoluteHref = new URL(href, baseurl).href;
-                $(elem).attr('href', absoluteHref);
-            }
-        });
         
-    /* 2. GET BACKGROUND IMAGEURL IN STYLES CSS */   
+    /* 2. GET BACKGROUND IMAGEURL FOR FOOTER IN STYLES CSS */   
     $('style').each((_i, elem) => {
         const styleElement = $(elem);
         

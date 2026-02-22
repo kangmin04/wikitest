@@ -22,7 +22,7 @@ app.get('/api/session/longpoll/:code', (req, res) => {
     const { code } = req.params;
     const lastModifiedClient = new Date(req.query.lastModified || 0);
 
-    const SERVER_TIMEOUT = 10000; // 10초 타임아웃
+    const SERVER_TIMEOUT = 15000; // 10초 타임아웃
 
     const timeoutId = setTimeout(() => {
         if (!res.headersSent) {
