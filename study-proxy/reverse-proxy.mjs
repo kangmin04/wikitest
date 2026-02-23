@@ -1,3 +1,4 @@
+
 import http from 'http';
 import httpProxy from 'http-proxy';
 
@@ -14,6 +15,11 @@ const proxy = httpProxy.createProxyServer({});
 
 // 3. 리버스 프록시 로직을 담은 메인 서버 생성
 const reverseProxyServer = http.createServer((req, res) => {
+    if (req.url === '/favicon.ico') { //req.url은 한번 새로고침에 / , /favicon을 요청함. 그렇기에 http server은 두번씩 발생해서 마치 로드 밸런싱이 안되는거처럼 작동함. 
+        res.writeHead(204, { 'Content-Type': 'image/x-icon' });
+        res.end();
+        return; // 여기서 함수 실행 종료
+    }
     // 라운드 로빈 방식으로 다음 서버를 선택
     const target = servers[currentServerIndex];
     currentServerIndex = (currentServerIndex + 1) % servers.length;
@@ -38,7 +44,10 @@ reverseProxyServer.listen(proxyPort, () => {
 
 // 백엔드 서버 1
 const backendServer1 = http.createServer((req, res) => {
-    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.writeHead(200, { 
+        'Content-Type': 'text/plain',
+        'Cache-Control': 'no-cache' // 캐시 비활성화
+    });
     res.end('Response from Backend Server 1 (Port 8001)');
 });
 backendServer1.listen(8001, () => {
@@ -47,7 +56,10 @@ backendServer1.listen(8001, () => {
 
 // 백엔드 서버 2
 const backendServer2 = http.createServer((req, res) => {
-    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.writeHead(200, { 
+        'Content-Type': 'text/plain',
+        'Cache-Control': 'no-cache' // 캐시 비활성화
+    });
     res.end('Response from Backend Server 2 (Port 8002)');
 });
 backendServer2.listen(8002, () => {
